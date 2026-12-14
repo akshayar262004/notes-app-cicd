@@ -110,3 +110,7 @@ flask-notes-app/
 * 📌 Pin important notes
 * 📤 Export notes as PDF or Markdown
 * 🔐 User authentication
+
+Development Workflow:
+This application uses GitHub Actions for automated testing
+and Render for automated deployment.
