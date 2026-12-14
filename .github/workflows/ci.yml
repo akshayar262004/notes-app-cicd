@@ -1,4 +1,4 @@
-name: Notes App CI
+name: Notes App CI/CD
 
 on:
   push:
@@ -10,7 +10,9 @@ on:
       - main
 
 jobs:
+
   test:
+    name: Run Application Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -34,3 +36,15 @@ jobs:
       - name: Run automated tests
         run: |
           python -m pytest -v
+
+  deploy:
+    name: Deploy to Render
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Deployment
+        run: |
+          curl --fail --silent --show-error \
+          -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
